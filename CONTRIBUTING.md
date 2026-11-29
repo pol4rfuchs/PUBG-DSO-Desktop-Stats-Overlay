@@ -5,27 +5,27 @@ Thanks for your interest in improving PUBG/DSO Desktop Stats Overlay!
 ## Setup
 
 ```bash
-cd pubg-electron
-npm install
-npm start
+cd pubg-overlay
+cargo run
 ```
 
 ## Making changes
 
 1. Fork the repo and create a branch from `main`.
-2. Make your changes in `pubg-electron/`.
-3. Test locally with `npm start` before opening a PR.
+2. Make your changes in `pubg-overlay/` (Rust backend in `src/`, UI in `ui/`).
+3. Test locally with `cargo run` (and `cargo clippy` / `cargo test`) before opening a PR.
 4. Keep commits small and descriptive.
 
 ## Building a Windows executable locally
 
 ```bash
-cd pubg-electron
-npm install
-npm run build
+cd pubg-overlay
+cargo build --release
 ```
 
-The packaged app will be in `pubg-electron/dist/`.
+The executable will be at `pubg-overlay/target/release/pubg-overlay.exe`.
+
+Requirements: [Rust stable](https://rustup.rs); on Linux also the WebKitGTK dev packages (`libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`).
 
 ## Pull requests
 

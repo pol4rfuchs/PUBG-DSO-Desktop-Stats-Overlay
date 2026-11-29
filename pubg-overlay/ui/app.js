@@ -1,4 +1,24 @@
-const API = 'https://api.pubg.com';
+// Bridge to the Rust backend (Tauri). All privileged work — config storage
+// in the OS credential store, PUBG API requests, window control and opening
+// external links — happens in src/main.rs.
+const appAPI = (() => {
+  const T = window.__TAURI__;
+  if (!T) return null;
+  const invoke = T.core.invoke;
+  const on = (ev, cb) => T.event.listen(ev, e => cb(e.payload));
+  return {
+    closeWindow:    () => invoke('close_window'),
+    minimizeWindow: () => invoke('minimize_window'),
+    toggleOverlay:  () => invoke('toggle_overlay'),
+    onSetMode:      cb => on('set-mode', cb),
+    loadConfig:     () => invoke('load_config'),
+    saveConfig:     cfg => invoke('save_config', { cfg }),
+    openExternal:   url => invoke('open_external', { url }),
+    apiGet:         (apiKey, path) => invoke('api_get', { apiKey, path }),
+    onUpdateAvailable: cb => on('update-available', cb),
+  };
+})();
+
 const REFRESH = 3 * 60 * 1000;
 
 let S = {
@@ -10,13 +30,13 @@ let S = {
 };
 
 // In-memory mirror of the persisted config. The actual storage lives in the
-// main process (encrypted via safeStorage / OS keychain) — the renderer
+// Rust backend (OS credential store) — the renderer
 // never touches disk directly and never keeps the API key in localStorage.
 let _cfgCache = {};
 
 async function initConfig() {
   try {
-    _cfgCache = (await window.electronAPI?.loadConfig()) || {};
+    _cfgCache = (await appAPI?.loadConfig()) || {};
   } catch {
     _cfgCache = {};
   }
@@ -26,7 +46,7 @@ function loadCfg() { return _cfgCache; }
 
 async function saveCfgStore(o) {
   _cfgCache = o;
-  const ok = await window.electronAPI?.saveConfig(o);
+  const ok = await appAPI?.saveConfig(o);
   if (!ok) console.error('Failed to persist config securely.');
 }
 
@@ -52,18 +72,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     S.bestofLoaded = false; loadBestOf(true);
   });
 
-  window.electronAPI?.onSetMode(mode => {
+  appAPI?.onSetMode(mode => {
     S.overlayMode = mode === 'overlay';
     document.body.classList.toggle('overlay-mode', S.overlayMode);
     document.getElementById('ovlBtn').classList.toggle('active', S.overlayMode);
   });
 
-  window.electronAPI?.onUpdateAvailable(info => showUpdateBanner(info));
+  appAPI?.onUpdateAvailable(info => showUpdateBanner(info));
 
   // Titlebar controls
   document.getElementById('ovlBtn').addEventListener('click', toggleOverlay);
-  document.getElementById('minBtn').addEventListener('click', () => window.electronAPI?.minimizeWindow());
-  document.getElementById('closeBtn').addEventListener('click', () => window.electronAPI?.closeWindow());
+  document.getElementById('minBtn').addEventListener('click', () => appAPI?.minimizeWindow());
+  document.getElementById('closeBtn').addEventListener('click', () => appAPI?.closeWindow());
 
   // Tabs (event delegation)
   document.getElementById('tabs').addEventListener('click', e => {
@@ -354,12 +374,12 @@ function showSkeletons(type) {
 
 function setDot(s)    { document.getElementById('dot').className='dot '+s; }
 function setStatus(t) { document.getElementById('statusTxt').textContent=t; }
-function toggleOverlay() { window.electronAPI?.toggleOverlay(); }
+function toggleOverlay() { appAPI?.toggleOverlay(); }
 
 // All external navigation goes through the main process, which only allows
 // https:// URLs and always opens them in the OS default browser — never
-// inside an Electron window (see setWindowOpenHandler in main.js).
-function openLink(u) { window.electronAPI?.openExternal(u); }
+// inside the app window (see open_external in src/main.rs).
+function openLink(u) { appAPI?.openExternal(u); }
 
 function showUpdateBanner({ version, url }) {
   document.getElementById('updateBannerText').textContent = `Update available: ${version}`;
@@ -390,11 +410,11 @@ function mapAlias(raw) {
     'Heaven_Main':'Haven'}[raw]||raw.replace('_Main','').slice(0,7)||'?';
 }
 
-const hdrs = k => ({'Authorization':`Bearer ${k}`,'Accept':'application/vnd.api+json'});
 async function apiFetch(k, path) {
-  const r=await fetch(API+path,{headers:hdrs(k)});
-  if (!r.ok){const t=await r.text().catch(()=>'');throw new Error(`HTTP ${r.status}${t?': '+t.slice(0,80):''}`);}
-  return r.json();
+  // Requests are made by the Rust backend (no CORS, key never leaves the app).
+  if (!appAPI) throw new Error('Backend not available');
+  try { return await appAPI.apiGet(k, path); }
+  catch (e) { throw new Error(typeof e === 'string' ? e : (e?.message || String(e))); }
 }
 async function getPlayer(k,pl,name) {
   const d=await apiFetch(k,`/shards/${pl}/players?filter[playerNames]=${encodeURIComponent(name)}`);
