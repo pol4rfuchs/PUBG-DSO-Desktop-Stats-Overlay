@@ -785,6 +785,110 @@ body.overlay-mode #titlebar { height: 24px; padding: 0 8px; border-bottom-width:
 body.overlay-mode .tb-logo { font-size: 13px; }
 body.overlay-mode #ovNameMini { font-size: 12px; color: var(--text2); letter-spacing: .08em; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; }
 body.overlay-mode .tb-ver { display: none; }
+
+/* ══ BENTO THEME ═══════════════════════════════════════════════
+   Rounded tiles of varying size on a 4-column grid. Overrides the
+   older angular styles above; overlay mode is reset at the end. */
+:root { --r: 14px; --r-sm: 10px; --tile: #14160f; --tile2: #191b13; }
+.page { padding: 12px; }
+#tabs { padding: 6px 8px; gap: 4px; border-bottom: 1px solid var(--border2); }
+.tab { border-radius: 999px; padding: 6px 12px; border-bottom: none !important; }
+.tab.active { background: var(--adim); color: var(--accent2); }
+.chip { border-radius: 999px; }
+
+.player-header, .stat-card, .stat-strip, .strip-item, .bo-card, .bo-wide, .bow-item,
+.match-card, .status-bar, .btn-primary, .btn-secondary, .cfg-input, .cfg-select, .cfg-block {
+  clip-path: none !important;
+}
+.player-header {
+  border-radius: var(--r); border: 1px solid var(--border2); border-left: 1px solid var(--border2);
+  background: radial-gradient(120% 140% at 0% 0%, rgba(224,162,32,.18), transparent 55%), var(--tile);
+  margin-bottom: 10px;
+}
+.player-header::before { display: none; }
+.season-badge { border-radius: 999px; }
+
+/* Season bento */
+.stat-grid {
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(64px, auto);
+  grid-auto-flow: dense;
+  gap: 8px;
+}
+.stat-card, .strip-item {
+  border-radius: var(--r); border: 1px solid var(--border2);
+  background: linear-gradient(180deg, var(--tile2), var(--tile));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+}
+.stat-card:hover, .strip-item:hover { border-color: var(--border); transform: translateY(-1px); }
+.stat-card { transition: border-color .2s, transform .2s; }
+.stat-card::after { left: 14px; right: 14px; bottom: 8px; height: 3px; border-radius: 3px; opacity: .8; }
+#s-kd, #s-dmg { }
+.stat-card:has(#s-kd) {
+  grid-column: span 2; grid-row: span 2;
+  display: flex; flex-direction: column; justify-content: center;
+  background: radial-gradient(90% 90% at 100% 0%, rgba(224,162,32,.22), transparent 60%), var(--tile);
+  border-color: var(--border);
+}
+.stat-card:has(#s-kd) .sc-val { font-size: 64px; margin-top: 8px; }
+.stat-card:has(#s-dmg) { grid-column: span 2; }
+.stat-strip { display: contents; }
+.strip-item { padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; }
+.strip-item:first-child { padding-left: 12px; }
+.strip-item + .strip-item::before { display: none; }
+.strip-item:has(#s-longest) { grid-column: span 2; }
+.status-bar { border-radius: var(--r-sm); margin-top: 8px; }
+.refresh-btn { border-radius: 999px; }
+
+/* Best-of bento */
+.bestof-grid { gap: 8px; grid-auto-flow: dense; }
+.bo-card, .bow-item {
+  border-radius: var(--r); border: 1px solid var(--border2);
+  background: linear-gradient(180deg, var(--tile2), var(--tile));
+}
+.bo-card:first-child {
+  grid-column: span 2; padding: 18px 18px 16px;
+  background: radial-gradient(80% 120% at 100% 0%, rgba(224,162,32,.22), transparent 60%), var(--tile);
+  border-color: var(--border);
+}
+.bo-card:first-child .bo-val { font-size: 46px; }
+.bo-card::before { left: 16px; right: auto; width: 32px; height: 3px; top: 12px; border-radius: 3px; }
+.bo-wide { display: contents; }
+.bow-item { padding: 12px 14px; }
+.bow-item:first-child { padding-left: 14px; }
+.bow-item + .bow-item::before { display: none; }
+
+/* Matches & config as tiles */
+.match-card { border-radius: var(--r); overflow: hidden; background: var(--tile); }
+.cfg-block { background: var(--tile); border: 1px solid var(--border2); border-radius: var(--r); padding: 14px; }
+.cfg-input, .cfg-select { border-radius: var(--r-sm); }
+.btn-primary, .btn-secondary { border-radius: var(--r-sm); }
+
+/* Titlebar: never wrap; player name only shown in overlay mode */
+.tb-logo, .tb-ver { white-space: nowrap; }
+.tb-ver { border-radius: 999px; }
+#ovNameMini { display: none; }
+body.overlay-mode #ovNameMini { display: block; }
+.stat-card { padding-bottom: 20px; }
+
+/* Best-of: 4 columns — hero, 2-wide records, 4 total tiles in one row */
+.bestof-grid { grid-template-columns: repeat(4, 1fr); }
+.bo-card { grid-column: span 2; }
+.bo-card:first-child, .bo-card:nth-child(6) { grid-column: span 4; }
+.bestof-grid { grid-auto-flow: row; }
+.bow-item { padding: 10px 10px; }
+.bow-item:first-child { padding-left: 10px; }
+.bow-val { font-size: 20px; }
+
+/* Overlay mode: compact single row, no spans */
+body.overlay-mode .stat-grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: auto; gap: 4px; }
+body.overlay-mode .stat-card { grid-column: auto !important; grid-row: auto !important; border-radius: 8px; }
+body.overlay-mode .stat-card:has(#s-kd) .sc-val { font-size: 20px; margin-top: 14px; }
+body.overlay-mode .strip-item { display: none; }
+body.overlay-mode .stat-card { padding: 4px 4px 8px; text-align: center; }
+body.overlay-mode .stat-card::before { left: 2px; right: 2px; top: 4px; font-size: 7px; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+body.overlay-mode .sc-val, body.overlay-mode .stat-card:has(#s-kd) .sc-val { font-size: 17px; margin-top: 12px; }
+body.overlay-mode .stat-card::after { bottom: 3px; left: 8px; right: 8px; height: 2px; }
 </style>
 </head>
 <body>
