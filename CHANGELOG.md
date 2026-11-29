@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Rewritten from Electron to Rust (Tauri 2).** The backend (`pubg-overlay/src/main.rs`) now handles window/tray/overlay mode, single-instance lock, update check, config storage and all PUBG API requests. The UI (`pubg-overlay/ui/`) is visually unchanged. The release is a single small `.exe` using the system WebView2 instead of a ~200 MB Electron bundle.
+- Config (API key, player, platform) is now stored in the OS credential store (Windows Credential Manager) via `keyring`. **Settings from 1.x are not migrated — enter your API key once after updating.**
+- PUBG API requests go through the Rust backend; the webview itself has no network access except fonts.
+- Node.js/npm are no longer needed to build: `cargo build --release`.
+
 ### Security
 - Bumped Electron from `^31.0.0` to `^41.7.1`, resolving all previously flagged high-severity Electron CVEs (ASAR integrity bypass, multiple use-after-free issues, context isolation bypasses, and others — see prior `npm audit` output).
 - Known, currently unfixable: `extract-zip` (pulled in transitively by `electron-packager`, build-tooling only, not shipped in the built app) has an unpatched symlink path-traversal advisory ([GHSA-jmr9-qjv8-65gv](https://github.com/advisories/GHSA-jmr9-qjv8-65gv)) with no fixed release available upstream as of this writing. Re-check on future `electron-packager` updates.

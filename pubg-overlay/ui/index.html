@@ -2,7 +2,6 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://api.pubg.com https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'none'">
 <title>PUBG Overlay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -791,11 +790,11 @@ body.overlay-mode .tb-ver { display: none; }
 <body>
 
 <!-- TITLEBAR -->
-<div id="titlebar">
-  <div class="tb-logo">PUBG<span> / </span>DSO</div>
+<div id="titlebar" data-tauri-drag-region>
+  <div class="tb-logo" data-tauri-drag-region>PUBG<span> / </span>DSO</div>
   <div class="tb-ver">STATS v2</div>
   <div id="ovNameMini"></div>
-  <div class="tb-spacer"></div>
+  <div class="tb-spacer" data-tauri-drag-region></div>
   <button class="tb-btn ovl" id="ovlBtn" title="Overlay-Modus">⧉</button>
   <button class="tb-btn" id="minBtn">─</button>
   <button class="tb-btn close" id="closeBtn">✕</button>

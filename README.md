@@ -1,10 +1,10 @@
 <div align="center">
 
-![PUBG/DSO](https://raw.githubusercontent.com/Pol4rFuchs/PUBG-DSO-Desktop-Stats-Overlay/main/pubg-electron/assets/logo.svg)
+![PUBG/DSO](https://raw.githubusercontent.com/Pol4rFuchs/PUBG-DSO-Desktop-Stats-Overlay/main/pubg-overlay/icons/logo.svg)
 
 [![Download](https://img.shields.io/badge/⬇_DOWNLOAD-LATEST_RELEASE-e0a220?style=for-the-badge&labelColor=0c0d0a&color=e0a220)](../../releases)
 [![Platform](https://img.shields.io/badge/WINDOWS-x64_ONLY-0a1628?style=for-the-badge&labelColor=0c0d0a)](../../releases)
-[![Electron](https://img.shields.io/badge/ELECTRON-v31-47848F?style=for-the-badge&labelColor=0c0d0a)](https://electronjs.org)
+[![Rust](https://img.shields.io/badge/RUST-TAURI_2-CE422B?style=for-the-badge&labelColor=0c0d0a)](https://tauri.app)
 [![API](https://img.shields.io/badge/PUBG-OFFICIAL_API-e0a220?style=for-the-badge&labelColor=0c0d0a)](https://developer.pubg.com)
 [![License](https://img.shields.io/badge/LICENSE-MIT-555?style=for-the-badge&labelColor=0c0d0a)](LICENSE)
 
@@ -123,15 +123,15 @@ All Squad / Duo / Solo modes and their FPP variants are supported.
 
 ### ◈ BUILD FROM SOURCE
 
-**Requirement:** [Node.js LTS](https://nodejs.org) must be installed.
+**Requirements:** [Rust (stable)](https://rustup.rs) and, on Windows, the WebView2 runtime (preinstalled on Windows 10/11).
 
 ```bash
 git clone https://github.com/Pol4rFuchs/PUBG-DSO-Desktop-Stats-Overlay.git
-cd PUBG-DSO-Desktop-Stats-Overlay
-build.bat
+cd PUBG-DSO-Desktop-Stats-Overlay/pubg-overlay
+cargo build --release
 ```
 
-Output: `dist\pubg-overlay-win32-x64\pubg-overlay.exe`
+Output: `pubg-overlay\target\release\pubg-overlay.exe` (single file, ~10 MB)
 
 ### ◈ API RATE LIMIT
 
@@ -150,11 +150,11 @@ Avoid hitting the limit by not:
 
 ### ◈ TECH STACK
 |-----------|---------|
-| Runtime | Electron v31 |
-| Packager | electron-packager |
+| Backend | Rust + Tauri 2 (WebView2) |
+| Build | cargo |
 | API | PUBG Official API v2 |
 | Font | Barlow Condensed (Google Fonts) |
-| Storage | localStorage (no server, no account) |
+| Storage | OS credential store (no server, no account) |
 
 <br>
 
@@ -268,15 +268,15 @@ Alle Squad / Duo / Solo Modi inklusive FPP-Varianten werden unterstützt.
 
 ### ◈ AUS QUELLCODE BAUEN
 
-**Voraussetzung:** [Node.js LTS](https://nodejs.org) muss installiert sein.
+**Voraussetzung:** [Rust (stable)](https://rustup.rs) und unter Windows die WebView2-Runtime (bei Windows 10/11 vorinstalliert).
 
 ```bash
 git clone https://github.com/Pol4rFuchs/PUBG-DSO-Desktop-Stats-Overlay.git
-cd PUBG-DSO-Desktop-Stats-Overlay
-build.bat
+cd PUBG-DSO-Desktop-Stats-Overlay/pubg-overlay
+cargo build --release
 ```
 
-Ausgabe: `dist\pubg-overlay-win32-x64\pubg-overlay.exe`
+Ausgabe: `pubg-overlay\target\release\pubg-overlay.exe` (eine Datei, ~10 MB)
 
 ### ◈ API RATE LIMIT
 
@@ -295,11 +295,11 @@ Limit-Fehler vermeiden:
 
 ### ◈ TECH STACK
 |------------|---------|
-| Runtime | Electron v31 |
-| Packager | electron-packager |
+| Backend | Rust + Tauri 2 (WebView2) |
+| Build | cargo |
 | API | PUBG Official API v2 |
 | Font | Barlow Condensed (Google Fonts) |
-| Speicher | localStorage (kein Server, kein Account) |
+| Speicher | OS-Anmeldeinformationsspeicher (kein Server, kein Account) |
 
 <br>
 
