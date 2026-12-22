@@ -1,7 +1,9 @@
 name: Dependabot PR Labeler
 
 on:
-  pull_request_target:
+  # pull_request, not pull_request_target: GitHub blocks the latter on public repos by default.
+  # Dependabot branches live in this repo, so the permissions below still grant write access.
+  pull_request:
     types: [opened]
 
 permissions:
