@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
 ### Changed
 - **Rewritten from Electron to Rust (Tauri 2).** The backend (`pubg-overlay/src/main.rs`) now handles window/tray/overlay mode, single-instance lock, update check, config storage and all PUBG API requests. The UI (`pubg-overlay/ui/`) is visually unchanged. The release is a single small `.exe` using the system WebView2 instead of a ~200 MB Electron bundle.
 - Config (API key, player, platform) is now stored in the OS credential store (Windows Credential Manager) via `keyring`. **Settings from 1.x are not migrated — enter your API key once after updating.**
@@ -39,5 +41,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Compact always-on-top overlay mode
 - Windows x64 build via electron-packager
 
-[Unreleased]: https://github.com/Pol4rFuchs/PUBG-DSO-Desktop-Stats-Overlay/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Pol4rFuchs/PUBG-DSO-Desktop-Stats-Overlay/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Pol4rFuchs/PUBG-DSO-Desktop-Stats-Overlay/compare/v1.0.6...v2.0.0
 [1.0.0]: https://github.com/Pol4rFuchs/PUBG-DSO-Desktop-Stats-Overlay/releases/tag/v1.0.0
